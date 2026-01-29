@@ -24,6 +24,7 @@ const closeModal = document.getElementById('close-modal');
 const closePanel = document.getElementById('close-panel');
 const uploadProgress = document.getElementById('upload-progress');
 const progressText = document.getElementById('progress-text');
+const modalitySelect = document.getElementById('modality-select');
 
 // Event Listeners
 chatInput.addEventListener('keypress', (e) => {
@@ -62,10 +63,27 @@ async function sendMessage() {
     const loadingId = addMessage('Searching evidence...', 'assistant', true);
 
     try {
+        // Decide which modalities to search
+        let modalities = null; // null/undefined → backend searches all
+        const scope = modalitySelect ? modalitySelect.value : 'all';
+
+        if (scope === 'video') {
+            modalities = ['video_frame', 'audio_transcript'];
+        }
+
+        const body = {
+            query,
+            max_results: 5,
+        };
+
+        if (modalities) {
+            body.modalities = modalities;
+        }
+
         const response = await fetch(`${API_URL}/query`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query, max_results: 5 })
+            body: JSON.stringify(body),
         });
 
         if (!response.ok) throw new Error('Query failed');

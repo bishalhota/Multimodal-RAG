@@ -27,6 +27,10 @@ VIDEO_FRAME_RATE = 0.5  # 1 frame per 2 seconds
 MAX_KEYFRAMES = 30
 VIDEO_MAX_WIDTH = 1280
 
+VIDEO_OCR_LANGS = os.getenv("VIDEO_OCR_LANGS", "en").split(",")
+VIDEO_OCR_USE_GPU = os.getenv("VIDEO_OCR_USE_GPU", "0") == "1"
+VIDEO_OCR_MIN_CONFIDENCE = float(os.getenv("VIDEO_OCR_MIN_CONFIDENCE", "0.5"))
+
 # Embedding models
 TEXT_EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 TEXT_EMBEDDING_DIM = 384
@@ -39,3 +43,6 @@ WARNING_THRESHOLD = 0.6
 
 # LanceDB
 LANCEDB_PATH = BASE_DIR / "lancedb"
+
+
+
